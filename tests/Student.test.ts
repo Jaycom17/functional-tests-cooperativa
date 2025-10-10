@@ -9,24 +9,25 @@ import { test, expect } from '@playwright/test';
 
 const cedulaRandom = Math.floor(Math.random() * 1000000000);
 
+
 /**
  * Test: Estudiante nuevo ingresa a una sala
  * Descripción: Verifica que un estudiante nuevo pueda ingresar a una sala utilizando un código de sala válido,
  * completar su información y acceder a la página principal del estudiante.
  */
 test('Estudiante nuevo ingresa a una sala', async ({ page }) => {
-    await page.goto('https://pruebasjaycom.shop/');
+    await page.goto(process.env.BASE_URL || 'https://pruebasjaycom.shop/');
 
-    await page.getByRole('textbox', { name: 'Código de la sala' }).fill('123456');
+    await page.getByRole('textbox', { name: 'Código de la sala' }).fill(process.env.STUDENT_ROOM_CODE!);
     await page.getByRole('button', { name: 'Ingresar' }).click();
 
-    await expect(page).toHaveURL('https://pruebasjaycom.shop/middlewarestudent');
+    await expect(page).toHaveURL(`${process.env.BASE_URL || 'https://pruebasjaycom.shop'}/middlewarestudent`);
 
     await page.getByRole('button', { name: 'SI' }).click();
     await page.getByPlaceholder('Cedula').fill(cedulaRandom.toString());
     await page.getByRole('button', { name: 'Ingresar' }).click();
 
-    await expect(page).toHaveURL('https://pruebasjaycom.shop/student');
+    await expect(page).toHaveURL(`${process.env.BASE_URL || 'https://pruebasjaycom.shop'}/student`);
 
     await expect(page.getByText('Selecciona el formulario que desea diligenciar')).toBeVisible();
 });
@@ -37,18 +38,18 @@ test('Estudiante nuevo ingresa a una sala', async ({ page }) => {
  * utilizando el mismo código de sala y su cédula, accediendo correctamente a la página principal del estudiante.
  */
 test('Estudiante retoma sesión en una sala', async ({ page }) => {
-    await page.goto('https://pruebasjaycom.shop/');
+    await page.goto(process.env.BASE_URL || 'https://pruebasjaycom.shop/');
 
-    await page.getByRole('textbox', { name: 'Código de la sala' }).fill('123456');
+    await page.getByRole('textbox', { name: 'Código de la sala' }).fill(process.env.STUDENT_ROOM_CODE!);
     await page.getByRole('button', { name: 'Ingresar' }).click();
 
-    await expect(page).toHaveURL('https://pruebasjaycom.shop/middlewarestudent');
+    await expect(page).toHaveURL(`${process.env.BASE_URL || 'https://pruebasjaycom.shop'}/middlewarestudent`);
 
     await page.getByRole('button', { name: 'NO' }).click();
-    await page.getByPlaceholder('Cedula').fill('1002704060');
+    await page.getByPlaceholder('Cedula').fill(process.env.STUDENT_CEDULA!);
     await page.getByRole('button', { name: 'Buscar' }).click();
 
-    await expect(page).toHaveURL('https://pruebasjaycom.shop/student');
+    await expect(page).toHaveURL(`${process.env.BASE_URL || 'https://pruebasjaycom.shop'}/student`);
 
     await expect(page.getByText('Selecciona el formulario que desea diligenciar')).toBeVisible();
 });
